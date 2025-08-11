@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviews | Luxury Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0V4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar-link {
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+        .navbar-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease-in-out;
+        }
+        .navbar-link:hover::after {
+            width: 100%;
+        }
+        .btn-primary {
+            background-color: #d4af37;
+            color: #1a1a1a;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-primary:hover {
+            background-color: #c0a030;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px);
+        }
+        .review-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid #333;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        .review-card .reviewer-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #d4af37;
+            margin-bottom: 5px;
+        }
+        .review-card .rating .fas {
+            color: #d4af37;
+            margin-right: 2px;
+        }
+        .review-card .review-comment {
+            font-size: 1rem;
+            color: #a0aec0;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+        .input-field {
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #e0e0e0;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+        }
+        .input-field:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.5);
+            outline: none;
+        }
+        .rating-stars .fas {
+            cursor: pointer;
+            color: #444; /* Default grey color */
+            transition: color 0.2s ease;
+        }
+        .rating-stars .fas.selected {
+            color: #d4af37; /* Gold for selected stars */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-black bg-opacity-80 shadow-lg py-4 px-6 md:px-12 flex justify-between items-center fixed w-full top-0 z-50 rounded-b-lg">
+        <div class="flex items-center space-x-4">
+            <!-- Logo Luxury Dining -->
+            <img src="Logo/logo.jpg" alt="Brand Logo" class="h-12 w-12 rounded-full shadow-lg border-2 border-amber-400">
+            <!-- Logo BTEC -->
+            <div class="bg-gradient-to-br from-orange-300 to-orange-600 rounded-full p-1 shadow-lg border-4 border-[#ff6600] flex items-center justify-center">
+                <img src="logo BTEC/logo BTEC.jpg" alt="Logo BTEC" class="h-12 w-12 rounded-full object-contain bg-white" style="background: #fff;">
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-amber-400">Luxury Dining</h1>
+                <p class="text-sm text-gray-400 italic">delicious food we take care of</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex space-x-8">
+            <a href="index.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link">Home</a>
+            <a href="menu.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link">Menu</a>
+            <a href="reviews.html" class="text-lg text-amber-400 font-semibold navbar-link">Review</a>
+            <a href="contact.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+            <a href="cart.html" class="relative text-gray-200 hover:text-amber-400 transition-colors duration-300">
+                <i class="fas fa-shopping-basket text-3xl"></i>
+                <span id="cart-item-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </a>
+            <button id="logout-btn" class="btn-primary ml-4">Logout</button>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden text-gray-200 text-3xl hover:text-amber-400 focus:outline-none">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-95 z-40 hidden md:hidden flex flex-col items-center justify-center space-y-8">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-gray-200 text-4xl hover:text-amber-400 focus:outline-none">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300">Home</a>
+        <a href="menu.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300">Menu</a>
+        <a href="reviews.html" class="text-4xl text-amber-400 font-semibold transition-colors duration-300">Review</a>
+        <a href="contact.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300">Contact</a>
+        <a href="cart.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300 flex items-center space-x-2">
+            <i class="fas fa-shopping-basket"></i>
+            <span>Cart</span>
+        </a>
+        <button id="mobile-logout-btn" class="btn-primary text-3xl px-8 py-4">Logout</button>
+    </div>
+
+    <!-- Main Content - Reviews Section -->
+    <main class="flex-grow pt-24 pb-16">
+        <section class="container mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12 text-amber-400">What Our Guests Say</h2>
+
+            <div class="max-w-3xl mx-auto bg-gray-800 p-8 rounded-xl shadow-lg border border-gray-700">
+                <h3 class="text-3xl font-bold text-amber-400 mb-6">Submit Your Review</h3>
+                <div class="space-y-4 mb-8">
+                    <div>
+                        <label for="reviewer-name" class="block text-lg font-semibold text-gray-300 mb-2">Your Name:</label>
+                        <input type="text" id="reviewer-name" class="input-field" placeholder="Enter your name" required>
+                    </div>
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-300 mb-2">Product Rating:</label>
+                        <div id="product-rating-stars" class="rating-stars text-3xl">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <input type="hidden" id="product-review-rating" value="0">
+                    </div>
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-300 mb-2">Delivery Person Rating:</label>
+                        <div id="delivery-rating-stars" class="rating-stars text-3xl">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <input type="hidden" id="delivery-review-rating" value="0">
+                    </div>
+                    <!-- New: Restaurant Rating -->
+                    <div>
+                        <label class="block text-lg font-semibold text-gray-300 mb-2">Restaurant Rating:</label>
+                        <div id="restaurant-rating-stars" class="rating-stars text-3xl">
+                            <i class="fas fa-star" data-value="1"></i>
+                            <i class="fas fa-star" data-value="2"></i>
+                            <i class="fas fa-star" data-value="3"></i>
+                            <i class="fas fa-star" data-value="4"></i>
+                            <i class="fas fa-star" data-value="5"></i>
+                        </div>
+                        <input type="hidden" id="restaurant-review-rating" value="0">
+                    </div>
+                    <div>
+                        <label for="review-comment" class="block text-lg font-semibold text-gray-300 mb-2">Your Comment:</label>
+                        <textarea id="review-comment" rows="5" class="input-field" placeholder="Share your experience with us..." required></textarea>
+                    </div>
+                    <button id="submit-review-btn" class="btn-primary w-full py-3 text-xl">Submit Review</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="bg-black bg-opacity-80 py-8 px-6 md:px-12 text-center text-gray-400 text-sm rounded-t-lg mt-auto">
+        <p>&copy; 2025 Luxury Dining. All rights reserved.</p>
+        <p class="mt-2">Crafted with passion for the connoisseur.</p>
+    </footer>
+
+    <!-- Link to authentication logic -->
+    <script src="auth.js"></script>
+    <script src="auth_check.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // JavaScript for mobile menu toggle (re-used from index.html)
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+
+        if (mobileMenuButton && mobileMenu && closeMobileMenuButton) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            });
+
+            closeMobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        }
+
+        // Example for cart item count (you would update this dynamically with real data)
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemCount = document.getElementById('cart-item-count');
+            // For demonstration, let's set a dummy count
+            if (cartItemCount) {
+                cartItemCount.textContent = '0'; // Initialize to 0 or actual cart items
+            }
+        });
+
+        // Star Rating Functionality
+        function setupStarRating(containerId, hiddenInputId) {
+            const starContainer = document.getElementById(containerId);
+            const hiddenInput = document.getElementById(hiddenInputId);
+            const stars = starContainer.querySelectorAll('.fas.fa-star');
+
+            stars.forEach(star => {
+                star.addEventListener('click', () => {
+                    const value = parseInt(star.dataset.value);
+                    hiddenInput.value = value; // Update hidden input with selected rating
+
+                    // Update star colors
+                    stars.forEach((s, index) => {
+                        if (index < value) {
+                            s.classList.add('selected');
+                        } else {
+                            s.classList.remove('selected');
+                        }
+                    });
+                });
+
+                star.addEventListener('mouseover', () => {
+                    const value = parseInt(star.dataset.value);
+                    stars.forEach((s, index) => {
+                        if (index < value) {
+                            s.classList.add('selected');
+                        } else {
+                            s.classList.remove('selected');
+                        }
+                    });
+                });
+
+                star.addEventListener('mouseout', () => {
+                    const currentValue = parseInt(hiddenInput.value);
+                    stars.forEach((s, index) => {
+                        if (index < currentValue) {
+                            s.classList.add('selected');
+                        } else {
+                            s.classList.remove('selected');
+                        }
+                    });
+                });
+            });
+        }
+
+        // Initialize star ratings for all sections
+        document.addEventListener('DOMContentLoaded', () => {
+            setupStarRating('product-rating-stars', 'product-review-rating');
+            setupStarRating('delivery-rating-stars', 'delivery-review-rating');
+            setupStarRating('restaurant-rating-stars', 'restaurant-review-rating'); // New restaurant rating
+        });
+
+        // Submit Review Button (Placeholder for actual submission logic)
+        document.getElementById('submit-review-btn').addEventListener('click', () => {
+            const reviewerName = document.getElementById('reviewer-name').value;
+            const productRating = document.getElementById('product-review-rating').value;
+            const deliveryRating = document.getElementById('delivery-review-rating').value;
+            const restaurantRating = document.getElementById('restaurant-review-rating').value; // Get new rating
+            const reviewComment = document.getElementById('review-comment').value;
+
+            if (reviewerName && productRating > 0 && deliveryRating > 0 && restaurantRating > 0 && reviewComment) {
+                console.log('Review Submitted:', {
+                    name: reviewerName,
+                    productRating: productRating,
+                    deliveryRating: deliveryRating,
+                    restaurantRating: restaurantRating, // Include new rating in log
+                    comment: reviewComment
+                });
+                // In a real application, you would send this data to a backend
+                // Redirect to review_confirmation.html
+                window.location.href = 'review_confirmation.html';
+            } else {
+                // Use a custom modal instead of alert in a real app
+                alert('Please fill in all fields and select ratings before submitting.');
+            }
+        });
+    </script>
+</body>
+</html>

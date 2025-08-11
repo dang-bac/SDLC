@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Dining - Home</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0V4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom CSS for aristocratic style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+        }
+        .hero-section {
+            /* Updated background image path */
+            background-image: url('backgr/backgrou.png');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.6); /* Dark overlay */
+            z-index: -1;
+        }
+        .btn-primary {
+            background-color: #d4af37;
+            color: #1a1a1a;
+            font-weight: 700;
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+        }
+        .btn-primary:hover {
+            background-color: #c0a030;
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+            transform: translateY(-2px);
+        }
+        .navbar-link {
+            position: relative;
+            padding-bottom: 0.25rem;
+        }
+        .navbar-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #d4af37;
+            transition: width 0.3s ease-in-out;
+        }
+        .navbar-link:hover::after {
+            width: 100%;
+        }
+        /* Styles for category cards */
+        .category-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid #333;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+            border-color: #d4af37;
+        }
+        .category-icon {
+            color: #d4af37;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        /* Animations for hero section text */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in-down { animation: fadeInDown 1s ease-out forwards; }
+        .animate-fade-in-up { animation: fadeInUp 1s ease-out forwards; animation-delay: 0.3s; }
+        .animate-scale-in { animation: scaleIn 1s ease-out forwards; animation-delay: 0.6s; }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header Section -->
+    <header class="bg-black bg-opacity-80 shadow-lg py-4 px-6 md:px-12 flex justify-between items-center fixed w-full top-0 z-50 rounded-b-lg">
+        <div class="flex items-center space-x-4">
+            <!-- Logo Luxury Dining -->
+            <img src="Logo/logo.jpg" alt="Brand Logo" class="h-12 w-12 rounded-full shadow-lg border-2 border-amber-400">
+            <!-- Logo BTEC -->
+            <div class="bg-gradient-to-br from-orange-300 to-orange-600 rounded-full p-1 shadow-lg border-4 border-[#ff6600] flex items-center justify-center">
+                <img src="logo BTEC/logo BTEC.jpg" alt="Logo BTEC" class="h-12 w-12 rounded-full object-contain bg-white" style="background: #fff;">
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-amber-400">Luxury Dining</h1>
+                <p class="text-sm text-gray-400 italic">delicious food we take care of</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex space-x-8" aria-label="Main Navigation">
+            <a href="index.html" class="text-lg text-amber-400 font-semibold navbar-link" aria-label="Home page">Home</a>
+            <a href="menu.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link" aria-label="Menu page">Menu</a>
+            <a href="reviews.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link" aria-label="Customer Reviews page">Review</a>
+            <a href="contact.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link" aria-label="Contact Us page">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+            <a href="cart.html" class="relative text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="View shopping cart">
+                <i class="fas fa-shopping-basket text-3xl"></i>
+                <span id="cart-item-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </a>
+            <a href="login.html" class="btn-primary ml-4" aria-label="Login to your account">Login</a>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden text-gray-200 text-3xl hover:text-amber-400 focus:outline-none" aria-label="Open mobile menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-95 z-40 hidden md:hidden flex flex-col items-center justify-center space-y-8" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-gray-200 text-4xl hover:text-amber-400 focus:outline-none" aria-label="Close mobile menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="text-4xl text-amber-400 font-semibold transition-colors duration-300" aria-label="Home page">Home</a>
+        <a href="menu.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="Menu page">Menu</a>
+        <a href="reviews.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="Customer Reviews page">Review</a>
+        <a href="contact.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="Contact Us page">Contact</a>
+        <a href="cart.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300 flex items-center space-x-2" aria-label="View shopping cart">
+            <i class="fas fa-shopping-basket"></i>
+            <span>Cart</span>
+        </a>
+        <a href="login.html" class="btn-primary text-3xl px-8 py-4" aria-label="Login to your account">Login</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero-section text-white flex-grow">
+        <div class="z-10">
+            <h2 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold text-amber-400 mb-6 animate-fade-in-down">Luxury Dining</h2>
+            <p class="text-xl sm:text-2xl md:text-2xl lg:text-3xl mb-10 animate-fade-in-up">Experience the pinnacle of culinary artistry.</p>
+            <a href="menu.html" class="btn-primary text-lg sm:text-xl md:text-xl lg:text-2xl animate-scale-in">Explore Our Menu</a>
+        </div>
+    </section>
+
+    <!-- Our Culinary Categories Section -->
+    <section class="py-16 bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-4xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-center mb-12 text-amber-400">Our Culinary Categories</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Main Courses Card -->
+                <a href="menu.html?category=main-courses" class="category-card rounded-lg p-8 text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-utensils category-icon"></i>
+                    <h3 class="text-2xl sm:text-2xl md:text-3xl lg:text-3xl font-semibold text-amber-400 mb-2">Main Courses</h3>
+                    <p class="text-md sm:text-lg md:text-lg lg:text-lg text-gray-300">Savor the heart of our culinary artistry.</p>
+                </a>
+                <!-- Beverages Card -->
+                <a href="menu.html?category=beverages" class="category-card rounded-lg p-8 text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-wine-glass-alt category-icon"></i>
+                    <h3 class="text-2xl sm:text-2xl md:text-3xl lg:text-3xl font-semibold text-amber-400 mb-2">Beverages</h3>
+                    <p class="text-md sm:text-lg md:text-lg lg:text-lg text-gray-300">Exquisite drinks to complement your meal.</p>
+                </a>
+                <!-- Desserts Card -->
+                <a href="menu.html?category=desserts" class="category-card rounded-lg p-8 text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-ice-cream category-icon"></i>
+                    <h3 class="text-2xl sm:text-2xl md:text-3xl lg:text-3xl font-semibold text-amber-400 mb-2">Desserts</h3>
+                    <p class="text-md sm:text-lg md:text-lg lg:text-lg text-gray-300">A sweet symphony to conclude your feast.</p>
+                </a>
+                <!-- Appetizers Card (linking to all or a specific appetizer category if available) -->
+                <a href="menu.html?category=all" class="category-card rounded-lg p-8 text-center flex flex-col items-center justify-center">
+                    <i class="fas fa-leaf category-icon"></i>
+                    <h3 class="text-2xl sm:text-2xl md:text-3xl lg:text-3xl font-semibold text-amber-400 mb-2">Appetizers</h3>
+                    <p class="text-md sm:text-lg md:text-lg lg:text-lg text-gray-300">Begin your journey with delightful starters.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- Footer Section -->
+    <footer class="bg-black bg-opacity-80 py-8 px-6 md:px-12 text-center text-gray-400 text-sm rounded-t-lg mt-auto">
+        <p>&copy; 2025 Luxury Dining. All rights reserved.</p>
+        <p class="mt-2">Crafted with passion for the connoisseur.</p>
+    </footer>
+
+    <script>
+        // JavaScript for mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+
+        if (mobileMenuButton && mobileMenu && closeMobileMenuButton) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            });
+
+            closeMobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        }
+
+        // Example for cart item count (you would update this dynamically with real data)
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemCount = document.getElementById('cart-item-count');
+            // For demonstration, let's set a dummy count
+            if (cartItemCount) {
+                cartItemCount.textContent = '3'; // You can update this with actual cart items
+            }
+        });
+    </script>
+</body>
+</html>

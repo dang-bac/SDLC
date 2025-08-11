@@ -1,0 +1,353 @@
+/* General Body and Font Styles */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0a0a0a; /* Even deeper dark background */
+    color: #e0e0e0; /* Light, subtle text color */
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden; /* Prevent horizontal scroll */
+}
+
+/* Scrollbar Styling for a refined look */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a1a1a;
+    border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #444;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d4af37; /* Gold on hover */
+}
+
+/* Header and Navigation */
+header {
+    border-bottom: 2px solid #222;
+    box-shadow: 0 4px 25px rgba(0, 0, 0, 0.7); /* More pronounced shadow */
+    backdrop-filter: blur(10px); /* Stronger frosted glass effect */
+    -webkit-backdrop-filter: blur(10px);
+}
+
+.navbar-link {
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 0.5rem 0;
+}
+
+/* Buttons - Primary style */
+.btn-primary {
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    line-height: 1;
+    white-space: nowrap;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    background-image: linear-gradient(45deg, #d4af37, #e6b800); /* Gold gradient */
+    box-shadow: 0 6px 20px rgba(212, 175, 55, 0.5); /* Enhanced gold shadow */
+}
+
+.btn-primary:hover {
+    background-image: linear-gradient(45deg, #e6b800, #d4af37); /* Reverse gradient on hover */
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.7);
+    transform: translateY(-3px); /* Slightly more lift */
+}
+
+.btn-action {
+    background-image: linear-gradient(45deg, #d4af37, #e6b800); /* Gold gradient */
+    color: #1a1a1a;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+}
+.btn-action:hover {
+    background-image: linear-gradient(45deg, #e6b800, #d4af37); /* Reverse gradient on hover */
+    box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+    transform: translateY(-1px);
+}
+
+
+/* Form Elements */
+.input-field,
+textarea {
+    border: 1px solid #444;
+    background-color: #1a1a1a;
+    font-size: 1rem;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3); /* Inner shadow for depth */
+}
+
+.input-field:focus,
+textarea:focus {
+    border-color: #d4af37;
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.4), inset 0 1px 3px rgba(0, 0, 0, 0.3); /* Gold glow on focus */
+}
+
+.input-field::placeholder,
+textarea::placeholder {
+    color: #888;
+}
+
+/* General Section Styling */
+section {
+    padding: 4rem 0;
+}
+
+/* Hero Section Specifics */
+.hero-section {
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed; /* Parallax effect */
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7); /* Darker overlay */
+    z-index: 5;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 10;
+    animation: fadeInScale 1.5s ease-out forwards;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Cards and Containers */
+.login-container,
+.menu-item-card,
+.order-container,
+.review-section,
+.cart-container,
+.contact-container {
+    border-radius: 1.5rem; /* More rounded for luxury */
+    padding: 2.5rem;
+    margin: 2rem auto; /* Center with margin */
+    background: linear-gradient(135deg, #121212, #202020); /* Darker gradient for containers */
+    border: 1px solid #282828;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.6); /* Deeper shadow */
+}
+
+.menu-item-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.menu-item-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0) 50%); /* Darker gradient overlay */
+    z-index: 1;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.menu-item-card:hover::before {
+    opacity: 1;
+}
+
+.menu-item-card > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* Price Tag */
+.price-tag {
+    text-shadow: 0 0 15px rgba(212, 175, 55, 0.7); /* Stronger gold glow */
+}
+
+/* Quantity Control Buttons */
+.quantity-control button {
+    background-color: #282828;
+    border: 1px solid #444;
+}
+.quantity-control button:hover {
+    background-color: #444;
+    color: #d4af37; /* Gold on hover */
+}
+.quantity-control input {
+    background-color: #0d0d0d;
+    border: 1px solid #333;
+}
+
+/* Star Rating */
+.star-rating .star {
+    text-shadow: 0 0 8px rgba(212, 175, 55, 0.5); /* Enhanced star glow */
+}
+
+/* Footer */
+footer {
+    border-top: 2px solid #222;
+    box-shadow: 0 -4px 25px rgba(0, 0, 0, 0.7); /* Deeper shadow */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+/* Utility for hidden elements, if needed by JS */
+.hidden {
+    display: none !important;
+}
+
+/* Modal specific styles */
+.modal-overlay {
+    background-color: rgba(0, 0, 0, 0.8); /* Darker overlay */
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #181818, #282828);
+    border: 1px solid #333;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.8);
+    border-radius: 1.5rem;
+    animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+.modal-close-button {
+    color: #e0e0e0;
+    background: none;
+    border: none;
+    font-size: 2.5rem;
+    transition: color 0.2s ease;
+}
+.modal-close-button:hover {
+    color: #d4af37;
+}
+
+/* Filter buttons */
+.filter-button {
+    background-color: #282828;
+    color: #e0e0e0;
+    border: 1px solid #444;
+    transition: all 0.3s ease;
+}
+.filter-button:hover {
+    background-color: #3a3a3a;
+    border-color: #d4af37;
+    color: #d4af37;
+}
+.filter-button.active {
+    background-color: #d4af37;
+    color: #1a1a1a;
+    border-color: #d4af37;
+    font-weight: 600;
+    box-shadow: 0 2px 10px rgba(212, 175, 55, 0.4);
+}
+
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 60vh;
+    }
+    .hero-content h2 {
+        font-size: 3.5rem;
+    }
+    .hero-content p {
+        font-size: 1.1rem;
+    }
+    .hero-content .btn-primary {
+        font-size: 1.2rem;
+        padding: 0.75rem 1.5rem;
+    }
+    .navbar-link {
+        font-size: 1.5rem;
+    }
+    .login-container,
+    .menu-item-card,
+    .order-container,
+    .review-section,
+    .cart-container,
+    .contact-container {
+        padding: 1.5rem;
+        margin: 1rem auto;
+    }
+    .text-5xl {
+        font-size: 3rem;
+    }
+    .text-4xl {
+        font-size: 2.25rem;
+    }
+    .modal-content {
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h2 {
+        font-size: 2.5rem;
+    }
+    .hero-content p {
+        font-size: 1rem;
+    }
+    .hero-content .btn-primary {
+        font-size: 1rem;
+        padding: 0.6rem 1.2rem;
+    }
+    .text-5xl {
+        font-size: 2.5rem;
+    }
+    .text-4xl {
+        font-size: 2rem;
+    }
+    .text-3xl {
+        font-size: 1.75rem;
+    }
+    .text-2xl {
+        font-size: 1.5rem;
+    }
+    .price-tag {
+        font-size: 1.25rem;
+    }
+    .quantity-control button {
+        width: 2rem;
+        height: 2rem;
+    }
+    .quantity-control input {
+        width: 2.5rem;
+    }
+}

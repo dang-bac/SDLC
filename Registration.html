@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng ký | Luxury Dining</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #111;
+        }
+        .luxury-text {
+            font-family: 'Playfair Display', serif;
+        }
+        .form-container {
+            background: #1a1a1a;
+        }
+        .input-field {
+            background: #2d2d2d;
+            border: 1px solid #4a4a4a;
+            color: #f0f0f0;
+        }
+        .input-field:focus {
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.5);
+        }
+        .submit-button {
+            background-color: #ffd700;
+            color: #1a1a1a;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .submit-button:hover {
+            background-color: #e6c800;
+            transform: translateY(-2px);
+        }
+        .link-text {
+            color: #ffd700;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .link-text:hover {
+            color: #e6c800;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 flex items-center justify-center min-h-screen p-4">
+
+    <div class="form-container p-8 rounded-xl shadow-lg w-full max-w-sm border border-gray-700 text-center">
+
+        <div class="flex flex-col items-center mb-6">
+            <img src="Logo/logo.jpg" alt="Logo thương hiệu" class="h-24 w-24 rounded-full border-2 border-yellow-500 shadow-md mb-2">
+            <img src="logo BTEC/logo BTEC.jpg" alt="Logo BTEC" class="h-16 w-16 rounded-full border-2 border-[#ff6600] shadow-md mb-4" style="background: #fff;">
+        </div>
+        
+        <h3 class="text-4xl luxury-text text-yellow-500 font-bold mb-2">Create Account!</h3>
+        <p class="text-gray-400 text-sm mb-6">Join us for a luxurious dining experience.</p>
+        
+        <form id="registrationForm" class="space-y-4">
+
+            <div class="text-left">
+                <label for="fullName" class="block text-sm font-medium text-gray-400">Full Name</label>
+                <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="Nguyen Van A"
+                    class="input-field mt-1 block w-full px-4 py-2 rounded-md shadow-sm sm:text-sm"
+                    required
+                >
+            </div>
+
+            <div class="text-left">
+                <label for="phoneNumber" class="block text-sm font-medium text-gray-400">Phone Number</label>
+                <input
+                    type="tel"
+                    id="phoneNumber"
+                    name="phoneNumber"
+                    placeholder="0123456789"
+                    class="input-field mt-1 block w-full px-4 py-2 rounded-md shadow-sm sm:text-sm"
+                    required
+                >
+            </div>
+
+            <div class="text-left">
+                <label for="email" class="block text-sm font-medium text-gray-400">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    class="input-field mt-1 block w-full px-4 py-2 rounded-md shadow-sm sm:text-sm"
+                    required
+                >
+            </div>
+
+            <div class="text-left">
+                <label for="password" class="block text-sm font-medium text-gray-400">Password</label>
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="********"
+                    class="input-field mt-1 block w-full px-4 py-2 rounded-md shadow-sm sm:text-sm"
+                    required
+                >
+            </div>
+
+            <div class="text-left">
+                <label for="confirmPassword" class="block text-sm font-medium text-gray-400">Confirm Password</label>
+                <input
+                    type="password"
+                    id="confirmPassword"
+                    name="confirmPassword"
+                    placeholder="********"
+                    class="input-field mt-1 block w-full px-4 py-2 rounded-md shadow-sm sm:text-sm"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="submit-button w-full flex items-center justify-center py-2 px-4 rounded-md font-bold shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition duration-150 ease-in-out mt-6"
+            >
+                Sign Up
+                <i class="fas fa-arrow-right ml-2"></i>
+            </button>
+        </form>
+
+        <div class="mt-6 text-sm text-gray-400">
+            Already have an account?
+            <a href="login.html" class="link-text ml-1">Sign In Now</a>
+        </div>
+
+        <div id="message-box" class="mt-4 p-3 rounded-md text-sm text-center hidden text-gray-100"></div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        document.getElementById('registrationForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const fullName = document.getElementById('fullName').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phoneNumber = document.getElementById('phoneNumber').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            const messageBox = document.getElementById('message-box');
+            
+            messageBox.textContent = '';
+            messageBox.classList.add('hidden');
+
+            // Validation
+            if (!fullName) {
+                messageBox.textContent = 'Vui lòng nhập họ và tên.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            if (!email) {
+                messageBox.textContent = 'Vui lòng nhập địa chỉ email.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            // Validate email format
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                messageBox.textContent = 'Địa chỉ email không hợp lệ.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            if (!phoneNumber) {
+                messageBox.textContent = 'Vui lòng nhập số điện thoại.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            // Validate phone number format
+            if (!/^0\d{9}$/.test(phoneNumber)) {
+                messageBox.textContent = 'Số điện thoại phải có 10 chữ số và bắt đầu bằng 0.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            if (!password) {
+                messageBox.textContent = 'Vui lòng nhập mật khẩu.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            if (password.length < 6) {
+                messageBox.textContent = 'Mật khẩu phải có ít nhất 6 ký tự.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                messageBox.textContent = 'Mật khẩu xác nhận không khớp.';
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-700', 'text-white');
+                return;
+            }
+
+            // Use the auth system to register (now async with PHP backend)
+            auth.register(phoneNumber, password, confirmPassword, fullName, email).then(result => {
+                if (result.success) {
+                    messageBox.textContent = result.message + ' Đang chuyển hướng...';
+                    messageBox.classList.remove('hidden');
+                    messageBox.classList.remove('bg-red-700', 'text-white');
+                    messageBox.classList.add('bg-green-700', 'text-white');
+                    
+                    // Registration includes auto-login, so redirect immediately
+                    setTimeout(() => {
+                        // Check URL parameters for return flow
+                        const urlParams = new URLSearchParams(window.location.search);
+                        const returnTo = urlParams.get('return');
+                        
+                        if (returnTo === 'order') {
+                            // Return to order page and resume order process
+                            window.location.href = 'order.html?resume=true';
+                        } else {
+                            // Check if there's a redirect URL stored from purchase flow
+                            const redirectUrl = localStorage.getItem('redirectAfterRegistration');
+                            if (redirectUrl) {
+                                localStorage.removeItem('redirectAfterRegistration');
+                                window.location.href = redirectUrl;
+                            } else {
+                                // Default redirect to menu
+                                window.location.href = 'menu.html';
+                            }
+                        }
+                    }, 2000);
+                } else {
+                    messageBox.textContent = result.message;
+                    messageBox.classList.remove('hidden');
+                    messageBox.classList.remove('bg-green-700', 'text-white');
+                    messageBox.classList.add('bg-red-700', 'text-white');
+                }
+            }).catch(error => {
+                messageBox.textContent = 'Lỗi kết nối: ' + error.message;
+                messageBox.classList.remove('hidden');
+                messageBox.classList.remove('bg-green-700', 'text-white');
+                messageBox.classList.add('bg-red-700', 'text-white');
+            });
+        });
+    </script>
+
+</body>
+</html>

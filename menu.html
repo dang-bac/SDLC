@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Luxury Dining - Menu</title>
+    <!-- Tailwind CSS CDN for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" xintegrity="sha512-Fo3rlrZj/k7ujTnHg4CGR2D7kSs0V4LLanw2qksYuRlEzO+tcaEPQogQ0KaoGN26/zrn20ImR1DfuLWnOo7aBA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <!-- Custom CSS for aristocratic style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Font: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+        }
+        .menu-item-card {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid #333;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+        .menu-item-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
+            border-color: #d4af37;
+        }
+        .price-tag {
+            color: #d4af37; /* Gold color for prices */
+            font-weight: 700;
+            font-size: 1.75rem; /* Large font for prices */
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
+        }
+        .btn-action {
+            background-color: #d4af37;
+            color: #1a1a1a;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+        .btn-action:hover {
+            background-color: #c0a030;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.5);
+            transform: translateY(-1px);
+        }
+        .quantity-control button {
+            background-color: #333;
+            color: #d4af37;
+            border: 1px solid #555;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 0.25rem;
+            transition: all 0.2s ease;
+        }
+        .quantity-control button:hover {
+            background-color: #555;
+            color: #e0e0e0;
+        }
+        .quantity-control input {
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #e0e0e0;
+            text-align: center;
+            width: 4rem;
+            border-radius: 0.25rem;
+        }
+        /* Styles for the new review and contact sections */
+        .promo-section {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border: 1px solid #333;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            border-radius: 1rem;
+            padding: 2.5rem;
+            text-align: center;
+            margin-top: 4rem;
+        }
+        .promo-section h3 {
+            color: #d4af37;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+        .promo-section p {
+            color: #e0e0e0;
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+        }
+        .promo-section .btn-secondary {
+            background-color: #4a4a4a;
+            color: #d4af37;
+            font-weight: 600;
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            border: 1px solid #d4af37;
+        }
+        .promo-section .btn-secondary:hover {
+            background-color: #5a5a5a;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+            transform: translateY(-1px);
+        }
+        /* Input field styling */
+        .input-field {
+            background-color: #1a1a1a;
+            border: 1px solid #444;
+            color: #e0e0e0;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            outline: none;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .input-field:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+        }
+        /* Filter button styling */
+        .filter-button {
+            background-color: #333;
+            color: #e0e0e0;
+            border: 1px solid #555;
+            transition: all 0.3s ease;
+        }
+        .filter-button:hover {
+            background-color: #555;
+            color: #d4af37;
+        }
+        .filter-button.active {
+            background-color: #d4af37;
+            color: #1a1a1a;
+            font-weight: 600;
+            border-color: #d4af37;
+        }
+        /* Modal styling */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+        }
+        .modal-content {
+            background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+            border-radius: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+            border: 1px solid #d4af37;
+            color: #e0e0e0;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .modal-close-button {
+            color: #d4af37;
+            font-size: 2rem;
+            transition: transform 0.2s ease;
+        }
+        .modal-close-button:hover {
+            transform: rotate(90deg);
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 min-h-screen flex flex-col">
+
+    <!-- Header Section (re-used from index.html for consistency) -->
+    <header class="bg-black bg-opacity-80 shadow-lg py-4 px-6 md:px-12 flex justify-between items-center fixed w-full top-0 z-50 rounded-b-lg">
+        <div class="flex items-center space-x-4">
+            <!-- Logo Luxury Dining -->
+            <img src="Logo/logo.jpg" alt="Brand Logo" class="h-12 w-12 rounded-full shadow-lg border-2 border-amber-400">
+            <!-- Logo BTEC -->
+            <div class="bg-gradient-to-br from-orange-300 to-orange-600 rounded-full p-1 shadow-lg border-4 border-[#ff6600] flex items-center justify-center">
+                <img src="logo BTEC/logo BTEC.jpg" alt="Logo BTEC" class="h-12 w-12 rounded-full object-contain bg-white" style="background: #fff;">
+            </div>
+            <div>
+                <h1 class="text-3xl font-bold text-amber-400">Luxury Dining</h1>
+                <p class="text-sm text-gray-400 italic">delicious food we take care of</p>
+            </div>
+        </div>
+        <nav class="hidden md:flex space-x-8" aria-label="Main Navigation">
+            <a href="index.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link" aria-label="Home page">Home</a>
+            <a href="menu.html" class="text-lg text-amber-400 font-semibold navbar-link" aria-label="Menu page">Menu</a>
+            <a href="reviews.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link" aria-label="Customer Reviews page">Review</a>
+            <a href="contact.html" class="text-lg text-gray-200 hover:text-amber-400 navbar-link" aria-label="Contact Us page">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+            <a href="cart.html" class="relative text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="View shopping cart">
+                <i class="fas fa-shopping-basket text-3xl"></i>
+                <span id="cart-item-count" class="absolute -top-2 -right-2 bg-red-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </a>
+            <a href="login.html" class="btn-primary ml-4" aria-label="Login to your account">Login</a>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden text-gray-200 text-3xl hover:text-amber-400 focus:outline-none" aria-label="Open mobile menu">
+            <i class="fas fa-bars"></i>
+        </button>
+    </header>
+
+    <!-- Mobile Menu Overlay (re-used from index.html) -->
+    <div id="mobile-menu" class="fixed inset-0 bg-black bg-opacity-95 z-40 hidden md:hidden flex flex-col items-center justify-center space-y-8" role="dialog" aria-modal="true" aria-label="Mobile Navigation Menu">
+        <button id="close-mobile-menu" class="absolute top-6 right-6 text-gray-200 text-4xl hover:text-amber-400 focus:outline-none" aria-label="Close mobile menu">
+            <i class="fas fa-times"></i>
+        </button>
+        <a href="index.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="Home page">Home</a>
+        <a href="menu.html" class="text-4xl text-amber-400 font-semibold transition-colors duration-300" aria-label="Menu page">Menu</a>
+        <a href="reviews.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="Customer Reviews page">Review</a>
+        <a href="contact.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300" aria-label="Contact Us page">Contact</a>
+        <a href="cart.html" class="text-4xl text-gray-200 hover:text-amber-400 transition-colors duration-300 flex items-center space-x-2" aria-label="View shopping cart">
+            <i class="fas fa-shopping-basket"></i>
+            <span>Cart</span>
+        </a>
+        <a href="login.html" class="btn-primary text-3xl px-8 py-4" aria-label="Login to your account">Login</a>
+    </div>
+
+    <!-- Main Content - Menu Section -->
+    <main class="flex-grow pt-24 pb-16">
+        <section class="container mx-auto px-6">
+            <h2 class="text-5xl font-bold text-center mb-12 text-amber-400">Our Exquisite Menu</h2>
+
+            <!-- Search, Filter, and Sort Section -->
+            <div class="flex flex-col md:flex-row justify-between items-center mb-12 space-y-4 md:space-y-0 md:space-x-4 p-6 rounded-xl bg-gray-800 shadow-lg border border-gray-700">
+                <!-- Search Bar -->
+                <div class="relative w-full md:w-1/3">
+                    <input type="text" id="menu-search" placeholder="Search for a masterpiece..."
+                           class="input-field w-full pl-10 pr-4 py-2 rounded-lg focus:ring-amber-400 focus:border-amber-400">
+                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                </div>
+
+                <!-- Category Filters -->
+                <div class="flex flex-wrap justify-center md:justify-end gap-3 w-full md:w-1/2" id="category-filters">
+                    <button class="filter-button px-5 py-2 rounded-full text-lg active" data-category="all">All</button>
+                    <button class="filter-button px-5 py-2 rounded-full text-lg" data-category="main-courses">Main Courses</button>
+                    <button class="filter-button px-5 py-2 rounded-full text-lg" data-category="beverages">Beverages</button>
+                    <button class="filter-button px-5 py-2 rounded-full text-lg" data-category="desserts">Desserts</button>
+                </div>
+
+                <!-- Sorting Dropdown -->
+                <div class="relative w-full md:w-1/6">
+                    <select id="sort-options" class="input-field w-full py-2 px-3 rounded-lg appearance-none cursor-pointer">
+                        <option value="default">Sort By</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="name-asc">Name: A-Z</option>
+                        <option value="name-desc">Name: Z-A</option>
+                    </select>
+                    <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-gray-400">
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Items Container (will be dynamically populated by JS based on filters/search) -->
+            <div id="menu-items-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Items will be rendered here by script.js -->
+                <!-- Example Menu Item Card (for structure reference) -->
+                <div class="menu-item-card rounded-lg p-6 flex flex-col items-center text-center">
+                    <img src="https://placehold.co/300x200/1a1a1a/d4af37?text=Dish+Image" alt="Dish Name" class="w-full h-48 object-cover rounded-lg mb-4 shadow-md">
+                    <h3 class="text-3xl font-semibold text-amber-400 mb-2">Signature Steak</h3>
+                    <p class="text-gray-300 text-lg mb-4 flex-grow">A perfectly grilled steak, served with seasonal vegetables.</p>
+                    <span class="price-tag mb-4">$35.00</span>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <button class="decrease-quantity btn-action">-</button>
+                        <input type="number" class="quantity-input input-field text-center" value="1" min="1">
+                        <button class="increase-quantity btn-action">+</button>
+                    </div>
+                    <button class="btn-action w-full"><i class="fas fa-cart-plus mr-2"></i> Add to Cart</button>
+                </div>
+                <!-- More menu items would follow this pattern -->
+            </div>
+        </section>
+
+        <!-- New Section: Share Your Experience (Review Agent) -->
+        <section class="container mx-auto px-6 promo-section">
+            <h3>Share Your Experience</h3>
+            <p>We'd love to hear your thoughts on our culinary masterpieces. Your feedback helps us grow!</p>
+            <a href="reviews.html" class="btn-secondary inline-flex items-center space-x-2">
+                <i class="fas fa-star"></i>
+                <span>Leave a Review</span>
+            </a>
+        </section>
+
+        <!-- New Section: Need Assistance? (Contact Agent) -->
+        <section class="container mx-auto px-6 promo-section">
+            <h3>Need Assistance?</h3>
+            <p>Our team is here to help you with any questions or special requests.</p>
+            <a href="contact.html" class="btn-secondary inline-flex items-center space-x-2">
+                <i class="fas fa-headset"></i>
+                <span>Contact Our Team</span>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Quick View Modal Structure -->
+    <div id="quick-view-modal" class="modal-overlay fixed inset-0 flex items-center justify-center hidden">
+        <div class="modal-content w-11/12 md:w-2/3 lg:w-1/2 p-8 relative">
+            <button class="modal-close-button absolute top-4 right-4" aria-label="Close modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex flex-col md:flex-row gap-8">
+                <div class="md:w-1/2">
+                    <img id="modal-item-image" src="" alt="Item Image" class="w-full h-auto rounded-lg shadow-xl mb-4">
+                </div>
+                <div class="md:w-1/2">
+                    <h3 id="modal-item-name" class="text-4xl font-bold text-amber-400 mb-4"></h3>
+                    <p id="modal-item-description" class="text-gray-300 text-lg mb-6"></p>
+                    <div class="flex items-center justify-between mb-6">
+                        <span id="modal-item-price" class="price-tag text-3xl"></span>
+                        <div class="quantity-control flex items-center space-x-2">
+                            <button class="decrease-quantity-modal btn-action" data-id="">-</button>
+                            <input type="number" class="quantity-input-modal input-field text-center" value="1" min="1" data-id="">
+                            <button class="increase-quantity-modal btn-action" data-id="">+</button>
+                        </div>
+                    </div>
+                    <div class="flex justify-between space-x-4">
+                        <button id="modal-add-to-cart" class="btn-action flex-1">
+                            <i class="fas fa-cart-plus mr-2"></i> Add to Cart
+                        </button>
+                        <button id="modal-buy-now" class="btn-action flex-1">
+                            <i class="fas fa-money-bill-wave mr-2"></i> Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section (re-used from index.html) -->
+    <footer class="bg-black bg-opacity-80 py-8 px-6 md:px-12 text-center text-gray-400 text-sm rounded-t-lg mt-auto">
+        <p>&copy; 2025 Luxury Dining. All rights reserved.</p>
+        <p class="mt-2">Crafted with passion for the connoisseur.</p>
+    </footer>
+
+    <script src="auth.js"></script>
+    <script src="auth_check.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // JavaScript for mobile menu toggle (re-used from index.html)
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMobileMenuButton = document.getElementById('close-mobile-menu');
+
+        if (mobileMenuButton && mobileMenu && closeMobileMenuButton) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.remove('hidden');
+                mobileMenu.classList.add('flex');
+            });
+
+            closeMobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+
+            // Close mobile menu when a link is clicked
+            mobileMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenu.classList.remove('flex');
+                });
+            });
+        }
+
+        // Example for cart item count (you would update this dynamically with real data)
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemCount = document.getElementById('cart-item-count');
+            // For demonstration, let's set a dummy count
+            if (cartItemCount) {
+                cartItemCount.textContent = '3'; // You can update this with actual cart items
+            }
+        });
+
+        // Placeholder for menu item data (replace with actual data from a backend or JSON file)
+        const menuItems = [
+            {
+                id: '1',
+                name: 'Signature Steak',
+                category: 'main-courses',
+                price: 35.00,
+                description: 'A perfectly grilled steak, served with seasonal vegetables and a rich red wine reduction.',
+                image: 'https://placehold.co/300x200/1a1a1a/d4af37?text=Signature+Steak'
+            },
+            {
+                id: '2',
+                name: 'Lobster Bisque',
+                category: 'appetizers',
+                price: 22.50,
+                description: 'Creamy lobster bisque, a luxurious start to your meal.',
+                image: 'https://placehold.co/300x200/1a1a1a/d4af37?text=Lobster+Bisque'
+            },
+            {
+                id: '3',
+                name: 'Golden Martini',
+                category: 'beverages',
+                price: 18.00,
+                description: 'Our signature martini, infused with subtle gold flakes for a dazzling experience.',
+                image: 'https://placehold.co/300x200/1a1a1a/d4af37?text=Golden+Martini'
+            },
+            {
+                id: '4',
+                name: 'Chocolate Lava Cake',
+                category: 'desserts',
+                price: 12.00,
+                description: 'Warm chocolate cake with a molten center, served with vanilla bean ice cream.',
+                image: 'https://placehold.co/300x200/1a1a1a/d4af37?text=Lava+Cake'
+            },
+            {
+                id: '5',
+                name: 'Truffle Pasta',
+                category: 'main-courses',
+                price: 28.00,
+                description: 'Handmade pasta tossed in a creamy truffle sauce with fresh parmesan.',
+                image: 'https://placehold.co/300x200/1a1a1a/d4af37?text=Truffle+Pasta'
+            },
+            {
+                id: '6',
+                name: 'Sparkling Rosé',
+                category: 'beverages',
+                price: 15.00,
+                description: 'A delicate and refreshing sparkling rosé, perfect for any occasion.',
+                image: 'https://placehold.co/300x200/1a1a1a/d4af37?text=Sparkling+Rose'
+            }
+        ];
+
+        const menuItemsContainer = document.getElementById('menu-items-container');
+        const searchInput = document.getElementById('menu-search');
+        const categoryFilters = document.getElementById('category-filters');
+        const sortOptions = document.getElementById('sort-options');
+        const quickViewModal = document.getElementById('quick-view-modal');
+        const modalCloseButton = quickViewModal.querySelector('.modal-close-button');
+
+        // Function to render menu items
+        function renderMenuItems(items) {
+            menuItemsContainer.innerHTML = ''; // Clear existing items
+            if (items.length === 0) {
+                menuItemsContainer.innerHTML = '<p class="col-span-full text-center text-gray-400 text-xl">No items found for your selection.</p>';
+                return;
+            }
+
+            items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'menu-item-card rounded-lg p-6 flex flex-col items-center text-center';
+                card.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-cover rounded-lg mb-4 shadow-md">
+                    <h3 class="text-3xl font-semibold text-amber-400 mb-2">${item.name}</h3>
+                    <p class="text-gray-300 text-lg mb-4 flex-grow">${item.description}</p>
+                    <span class="price-tag mb-4">$${item.price.toFixed(2)}</span>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <button class="decrease-quantity btn-action" data-id="${item.id}">-</button>
+                        <input type="number" class="quantity-input input-field text-center" value="1" min="1" data-id="${item.id}">
+                        <button class="increase-quantity btn-action" data-id="${item.id}">+</button>
+                    </div>
+                    <button class="btn-action w-full add-to-cart-btn" data-id="${item.id}" data-name="${item.name}" data-price="${item.price.toFixed(2)}">
+                        <i class="fas fa-cart-plus mr-2"></i> Thêm vào giỏ
+                    </button>
+                    <button class="buy-now-btn bg-green-600 hover:bg-green-700 text-white mt-2 w-full py-2 rounded-lg font-medium transition-colors" data-item-id="${item.id}">
+                        <i class="fas fa-bolt mr-2"></i> Mua ngay
+                    </button>
+                    <button class="btn-secondary mt-2 w-full quick-view-btn" data-id="${item.id}">
+                        Xem nhanh
+                    </button>
+                `;
+                menuItemsContainer.appendChild(card);
+            });
+
+            // Attach event listeners to new buttons
+            attachQuantityListeners();
+            attachAddToCartListeners();
+            attachQuickViewListeners();
+        }
+
+        // Function to filter and sort items
+        function filterAndSortItems() {
+            let filteredItems = [...menuItems];
+            const searchTerm = searchInput.value.toLowerCase();
+            const activeCategory = categoryFilters.querySelector('.filter-button.active')?.dataset.category || 'all';
+            const sortBy = sortOptions.value;
+
+            // Filter by search term
+            if (searchTerm) {
+                filteredItems = filteredItems.filter(item =>
+                    item.name.toLowerCase().includes(searchTerm) ||
+                    item.description.toLowerCase().includes(searchTerm)
+                );
+            }
+
+            // Filter by category
+            if (activeCategory !== 'all') {
+                filteredItems = filteredItems.filter(item => item.category === activeCategory);
+            }
+
+            // Sort items
+            if (sortBy === 'price-asc') {
+                filteredItems.sort((a, b) => a.price - b.price);
+            } else if (sortBy === 'price-desc') {
+                filteredItems.sort((a, b) => b.price - a.price);
+            } else if (sortBy === 'name-asc') {
+                filteredItems.sort((a, b) => a.name.localeCompare(b.name));
+            } else if (sortBy === 'name-desc') {
+                filteredItems.sort((a, b) => b.name.localeCompare(a.name));
+            }
+
+            renderMenuItems(filteredItems);
+        }
+
+        // Event Listeners for Search, Filter, Sort
+        searchInput.addEventListener('input', filterAndSortItems);
+        sortOptions.addEventListener('change', filterAndSortItems);
+
+        categoryFilters.addEventListener('click', (e) => {
+            if (e.target.classList.contains('filter-button')) {
+                // Remove active class from all buttons
+                categoryFilters.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+                // Add active class to the clicked button
+                e.target.classList.add('active');
+                filterAndSortItems();
+            }
+        });
+
+        // Quantity control functionality
+        function attachQuantityListeners() {
+            document.querySelectorAll('.decrease-quantity, .increase-quantity, .decrease-quantity-modal, .increase-quantity-modal').forEach(button => {
+                button.removeEventListener('click', handleQuantityChange); // Remove previous listeners to prevent duplicates
+                button.addEventListener('click', handleQuantityChange);
+            });
+            document.querySelectorAll('.quantity-input, .quantity-input-modal').forEach(input => {
+                input.removeEventListener('change', handleQuantityInputChange); // Remove previous listeners
+                input.addEventListener('change', handleQuantityInputChange);
+            });
+        }
+
+        function handleQuantityChange(event) {
+            const button = event.target;
+            const isModal = button.classList.contains('decrease-quantity-modal') || button.classList.contains('increase-quantity-modal');
+            const input = isModal
+                ? quickViewModal.querySelector(`.quantity-input-modal[data-id="${button.dataset.id}"]`)
+                : button.closest('.menu-item-card').querySelector('.quantity-input');
+
+            let quantity = parseInt(input.value);
+            if (button.classList.contains('decrease-quantity') || button.classList.contains('decrease-quantity-modal')) {
+                quantity = Math.max(1, quantity - 1);
+            } else {
+                quantity = quantity + 1;
+            }
+            input.value = quantity;
+        }
+
+        function handleQuantityInputChange(event) {
+            let value = parseInt(event.target.value);
+            if (isNaN(value) || value < 1) {
+                event.target.value = 1;
+            }
+        }
+
+        // Add to Cart functionality (simplified for demonstration)
+        function attachAddToCartListeners() {
+            document.querySelectorAll('.add-to-cart-btn, #modal-add-to-cart').forEach(button => {
+                button.removeEventListener('click', handleAddToCart); // Prevent duplicates
+                button.addEventListener('click', handleAddToCart);
+            });
+        }
+
+        function handleAddToCart(event) {
+            const button = event.target.closest('button');
+            const itemId = button.dataset.id;
+            const itemName = button.dataset.name;
+            const isModal = button.id === 'modal-add-to-cart';
+            const quantityInput = isModal
+                ? quickViewModal.querySelector(`.quantity-input-modal[data-id="${itemId}"]`)
+                : button.closest('.menu-item-card').querySelector('.quantity-input');
+            const quantity = parseInt(quantityInput.value);
+
+            console.log(`Added ${quantity} of ${itemName} (ID: ${itemId}) to cart.`);
+            // In a real application, you would update a global cart state or send to backend
+            updateCartCount(quantity);
+            if (isModal) {
+                quickViewModal.classList.add('hidden'); // Close modal after adding to cart
+            }
+            // You might want to show a success message here
+        }
+
+        // Update cart item count in the header
+        function updateCartCount(addedCount) {
+            const cartItemCountSpan = document.getElementById('cart-item-count');
+            let currentCount = parseInt(cartItemCountSpan.textContent);
+            cartItemCountSpan.textContent = currentCount + addedCount;
+        }
+
+        // Quick View Modal Functionality
+        function attachQuickViewListeners() {
+            document.querySelectorAll('.quick-view-btn').forEach(button => {
+                button.removeEventListener('click', openQuickViewModal); // Prevent duplicates
+                button.addEventListener('click', openQuickViewModal);
+            });
+        }
+
+        function openQuickViewModal(event) {
+            const itemId = event.target.dataset.id;
+            const item = menuItems.find(i => i.id === itemId);
+
+            if (item) {
+                document.getElementById('modal-item-image').src = item.image;
+                document.getElementById('modal-item-name').textContent = item.name;
+                document.getElementById('modal-item-description').textContent = item.description;
+                document.getElementById('modal-item-price').textContent = `$${item.price.toFixed(2)}`;
+
+                // Set data-id for quantity controls in modal
+                const modalQuantityInput = quickViewModal.querySelector('.quantity-input-modal');
+                const modalDecreaseBtn = quickViewModal.querySelector('.decrease-quantity-modal');
+                const modalIncreaseBtn = quickViewModal.querySelector('.increase-quantity-modal');
+                const modalAddToCartBtn = quickViewModal.querySelector('#modal-add-to-cart');
+                const modalBuyNowBtn = quickViewModal.querySelector('#modal-buy-now');
+
+                modalQuantityInput.dataset.id = itemId;
+                modalDecreaseBtn.dataset.id = itemId;
+                modalIncreaseBtn.dataset.id = itemId;
+                modalAddToCartBtn.dataset.id = itemId;
+                modalAddToCartBtn.dataset.name = item.name;
+                modalAddToCartBtn.dataset.price = item.price.toFixed(2);
+                modalBuyNowBtn.dataset.id = itemId; // If Buy Now also needs item ID
+
+                modalQuantityInput.value = 1; // Reset quantity to 1
+
+                quickViewModal.classList.remove('hidden');
+            }
+        }
+
+        modalCloseButton.addEventListener('click', () => {
+            quickViewModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        quickViewModal.addEventListener('click', (e) => {
+            if (e.target === quickViewModal) {
+                quickViewModal.classList.add('hidden');
+            }
+        });
+
+        // Initial render of all menu items on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenuItems(menuItems);
+            // Ensure initial filter button is active if no category is specified in URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const categoryFromUrl = urlParams.get('category');
+            if (categoryFromUrl) {
+                const targetButton = categoryFilters.querySelector(`[data-category="${categoryFromUrl}"]`);
+                if (targetButton) {
+                    categoryFilters.querySelectorAll('.filter-button').forEach(btn => btn.classList.remove('active'));
+                    targetButton.classList.add('active');
+                }
+            }
+            filterAndSortItems(); // Apply initial filters/sort based on URL or defaults
+        });
+    </script>
+</body>
+</html>
